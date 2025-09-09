@@ -57,6 +57,7 @@ aws iam list-roles --query 'Roles[?RoleName == `thumbnail_lambda_role`]'
 Verify Lambda Function
 ```bash
 aws lambda list-functions --query 'Functions[?FunctionName == `thumbnail_generation_lambda`]'
+```
  Check S3 Buckets
 ```bash
 aws s3 ls | grep cp-
@@ -100,5 +101,6 @@ aws s3 ls s3://cp-thumbnail-image-bucket-123
 Thumbnails are resized to 500x500 px max while preserving aspect ratio.
 
 PNG images with transparency are preserved as PNG.
+
 
 JPEG images are optimized and stored as JPEG thumbnails.
